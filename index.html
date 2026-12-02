@@ -163,6 +163,7 @@ function applyRemote(r){if(!r||typeof r!=='object')return;let ch=false;
  if(view.sid&&!S[view.sid])view={day:view.day,sid:null};
  saveCache();if(ch)renderAll()}
 async function doSync(){if(!KEY){status();return}if(syncing){syncAgain=true;return}syncing=true;sync='busy';status();
+ for(const id in S)if(S[id]&&!(+S[id].u>0)){S[id].u=+S[id].ts||Date.now();dirty.add(id)}
  const sent={},body={s:{},d:D};for(const id of dirty)if(S[id]){body.s[id]=(({id:_,...b})=>b)(S[id]);sent[id]=S[id].u}
  try{const res=await fetch(API,dirty.size||Object.keys(D).length?{method:'POST',headers:{'Content-Type':'application/json','X-Sync-Key':KEY},body:JSON.stringify(body)}:{headers:{'X-Sync-Key':KEY},cache:'no-store'});
   if(res.status===401){sync='badkey'}else if(!res.ok){sync='err'}else{const r=await res.json();for(const id in sent)if(!S[id]||S[id].u===sent[id])dirty.delete(id);
