@@ -197,7 +197,7 @@ function rowHTML(e,i,x,ph){x=x||{};const p=ph[i]||{};
 
 function renderLog(){
  const d=PLAN[view.day-1],s=view.sid&&S[view.sid]?S[view.sid]:null,nx=nextDay();
- let h=`<div class="strip">${PLAN.map(p=>`<button class="chip ${p.b}${p.n===view.day?' on':''}${p.n===nx?' nx':''}" data-day="${p.n}" aria-label="Day ${p.n} ${p.t}"><b>${p.n}</b><span>${p.sh}</span></button>`).join('')}</div>`;
+ let h=(!KEY&&!list().length?`<p class="tip" style="margin:0 0 12px">Logged workouts before on another device? Tap <b>History</b> and enter your sync code to bring them back.</p>`:'')+`<div class="strip">${PLAN.map(p=>`<button class="chip ${p.b}${p.n===view.day?' on':''}${p.n===nx?' nx':''}" data-day="${p.n}" aria-label="Day ${p.n} ${p.t}"><b>${p.n}</b><span>${p.sh}</span></button>`).join('')}</div>`;
  const when=s?(s.finished?'Saved '+fmt(s.date)+' · editing':'In progress · '+fmt(s.date)):(d.n===nx?'Up next':'Not started');
  h+=`<div class="${d.b}"><div class="dh"><div><p>Day ${d.n} · ${d.b==='s'?'Strength':'Hypertrophy'}</p><h2>${d.t}</h2></div><p>${when}</p></div>`;
  if(!d.ex.length){h+=`<div class="rest"><p>Rest day</p><span class="tip">Eat, sleep, walk. Then Day ${d.n%8+1}.</span><button class="big" id="restdone">Rest done, go to Day ${d.n%8+1}</button></div></div>`;$('#log').innerHTML=h;return}
